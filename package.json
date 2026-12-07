@@ -5,15 +5,24 @@
   "type": "module",
   "description": "Full-stack React.js + Node.js developer portfolio for Yandrapu Pradeep",
   "scripts": {
-    "install:all": "npm install --prefix server && npm install --prefix client",
-    "dev": "concurrently -n \"API,WEB\" -c \"green,cyan\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
-    "build": "npm run build --prefix client",
+    "install:all": "npm install && npm install --prefix server",
+    "dev:web": "vite --config client/vite.config.js",
+    "dev": "concurrently -n \"API,WEB\" -c \"green,cyan\" \"npm run dev --prefix server\" \"npm run dev:web\"",
+    "build": "vite build --config client/vite.config.js",
     "start": "npm start --prefix server"
   },
   "dependencies": {
-    "nodemailer": "^10.6.1"
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "nodemailer": "^10.6.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@tailwindcss/vite": "^4.0.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.9",
+    "vite": "^7.3.8"
   }
 }
