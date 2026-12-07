@@ -4,9 +4,9 @@ import { SpotlightCard } from "./reactbits/SpotlightCard";
 
 export function SkillsSection({ skills }) {
   return (
-    <section id="skills" className="border-b border-white/[0.06] py-20 sm:py-24">
+    <section id="skills" className="border-b border-[#E6E4DD] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="font-mono text-[11px] font-medium tracking-[0.2em] text-indigo-400 uppercase">
+        <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#0057FF] uppercase">
           Technical Capabilities
         </p>
         <motion.h2
@@ -14,7 +14,7 @@ export function SkillsSection({ skills }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.35 }}
-          className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl"
+          className="mt-2 font-display text-3xl font-bold tracking-tight text-[#111318] sm:text-4xl"
         >
           Full-Stack &amp; Infrastructure Stack
         </motion.h2>
@@ -24,12 +24,12 @@ export function SkillsSection({ skills }) {
             <SpotlightCard key={group.category} className="h-full p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Cpu className="h-4 w-4 text-indigo-400" />
-                  <h3 className="font-display text-base font-semibold text-slate-50">
+                  <Cpu className="h-4 w-4 text-[#0057FF]" />
+                  <h3 className="font-display text-base font-bold text-[#111318]">
                     {group.category}
                   </h3>
                 </div>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[11px] font-medium text-[#525866]">
                   {group.items.length}
                 </span>
               </div>
@@ -38,7 +38,7 @@ export function SkillsSection({ skills }) {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-xs text-slate-300 transition hover:border-indigo-400/40 hover:text-indigo-200"
+                    className="rounded-lg border border-[#E6E4DD] bg-[#F8F7F4] px-2.5 py-1 font-mono text-xs font-medium text-[#111318] transition hover:border-[#0057FF]/40 hover:bg-[#EBF1FF] hover:text-[#0057FF]"
                   >
                     {item}
                   </span>

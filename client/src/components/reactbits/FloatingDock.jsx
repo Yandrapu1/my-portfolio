@@ -25,10 +25,10 @@ function DockItem({ item, mouseX, activeId, onNavigate }) {
       style={{ width, height: width }}
       aria-label={item.label}
       aria-current={isActive ? "page" : undefined}
-      className={`relative flex items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none ${
+      className={`relative flex items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:ring-[#0057FF] focus-visible:outline-none ${
         isActive
-          ? "border-indigo-400/55 bg-indigo-500/20 text-indigo-200"
-          : "border-white/[0.08] bg-white/[0.03] text-slate-400 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+          ? "border-[#0057FF]/35 bg-[#EBF1FF] text-[#0057FF]"
+          : "border-[#E6E4DD] bg-[#F8F7F4] text-[#525866] hover:border-[#0057FF]/30 hover:bg-[#EBF1FF]/60 hover:text-[#111318]"
       }`}
     >
       <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -37,7 +37,7 @@ function DockItem({ item, mouseX, activeId, onNavigate }) {
         <motion.span
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="pointer-events-none absolute -top-9 rounded-md border border-white/10 bg-[#0c0f16] px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-slate-100 shadow-lg"
+          className="pointer-events-none absolute -top-9 rounded-md bg-[#111318] px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-white shadow-lg"
         >
           {item.label}
         </motion.span>
@@ -55,7 +55,7 @@ export function FloatingDock({ items, activeId, onNavigate }) {
         aria-label="Section quick navigation"
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex items-end gap-1.5 rounded-2xl border border-white/12 bg-[#0c0f16]/95 px-2.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.8)] sm:gap-2 sm:px-3 sm:py-2.5"
+        className="pointer-events-auto flex items-end gap-1.5 rounded-2xl border border-[#E6E4DD] bg-white/95 px-2.5 py-2 shadow-[0_12px_36px_rgba(17,19,24,0.12)] sm:gap-2 sm:px-3 sm:py-2.5"
       >
         {items.map((item) => (
           <DockItem

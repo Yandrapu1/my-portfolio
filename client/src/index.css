@@ -8,8 +8,8 @@
 
 @layer base {
   html {
-    background-color: #06070b;
-    color: #f8fafc;
+    background-color: #F8F7F4;
+    color: #111318;
     font-family: var(--font-sans);
   }
 
@@ -19,16 +19,16 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #06070b;
+    background: #F8F7F4;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #D4D1C7;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #B5B1A5;
   }
 }
 
@@ -44,11 +44,11 @@
 .rb-shiny-text {
   background-image: linear-gradient(
     120deg,
-    rgba(226, 232, 240, 0.78) 0%,
-    rgba(226, 232, 240, 0.78) 40%,
-    rgba(165, 180, 252, 1) 50%,
-    rgba(226, 232, 240, 0.78) 60%,
-    rgba(226, 232, 240, 0.78) 100%
+    #111318 0%,
+    #111318 40%,
+    #0057FF 50%,
+    #111318 60%,
+    #111318 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -59,16 +59,16 @@
 
 .bg-studio-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 10%, #000 30%, transparent 100%);
+    linear-gradient(to right, rgba(17, 19, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 35%, transparent 100%);
 }
 
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111318 !important;
   }
   .swarm-cursor-canvas {
     display: none !important;

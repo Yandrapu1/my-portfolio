@@ -53,49 +53,50 @@ export default function App() {
 
   return (
     <SwarmCursor
-      count={280}
-      size={2.8}
+      lightMode
+      count={260}
+      size={2.6}
       spread={85}
       swirl={0.6}
       clickEffect="burst"
       dpr={1.25}
-      color="#e2e8f0"
-      accentColor="#818cf8"
+      color="#111318"
+      accentColor="#0057FF"
     >
-        <AuroraBackground />
+      <AuroraBackground />
 
-        <div className="relative min-h-screen">
-          <Navbar activeSection={activeSection} onNavigate={navigateTo} />
+      <div className="relative min-h-screen">
+        <Navbar activeSection={activeSection} onNavigate={navigateTo} />
 
-          <main>
-            <HeroSection
-              profile={portfolioData.profile}
-              metrics={portfolioData.metrics}
-              onNavigate={navigateTo}
-            />
-            <SystemPipelineSection stages={portfolioData.pipelineStages} />
-            <ProjectsSection projects={portfolioData.projects} />
-            <ExperienceSection
-              experience={portfolioData.experience}
-              education={portfolioData.education}
-            />
-            <SkillsSection skills={portfolioData.skills} />
-            <ContactSection profile={portfolioData.profile} />
-          </main>
-
-          <footer className="border-t border-white/[0.06] py-8 pb-28 text-center font-mono text-xs text-slate-400">
-            <div className="mx-auto max-w-6xl px-4">
-              Built with React.js, Framer Motion &amp; Node.js Express ·{" "}
-              {portfolioData.profile.name} ({new Date().getFullYear()})
-            </div>
-          </footer>
-
-          <FloatingDock
-            items={DOCK_ITEMS}
-            activeId={activeSection}
+        <main>
+          <HeroSection
+            profile={portfolioData.profile}
+            metrics={portfolioData.metrics}
             onNavigate={navigateTo}
           />
-        </div>
+          <SystemPipelineSection stages={portfolioData.pipelineStages} />
+          <ProjectsSection projects={portfolioData.projects} />
+          <ExperienceSection
+            experience={portfolioData.experience}
+            education={portfolioData.education}
+          />
+          <SkillsSection skills={portfolioData.skills} />
+          <ContactSection profile={portfolioData.profile} />
+        </main>
+
+        <footer className="border-t border-[#E6E4DD] bg-white/60 py-8 pb-28 text-center font-mono text-xs text-[#525866]">
+          <div className="mx-auto max-w-6xl px-4">
+            Built with React.js, Framer Motion &amp; Node.js Express ·{" "}
+            {portfolioData.profile.name} ({new Date().getFullYear()})
+          </div>
+        </footer>
+
+        <FloatingDock
+          items={DOCK_ITEMS}
+          activeId={activeSection}
+          onNavigate={navigateTo}
+        />
+      </div>
     </SwarmCursor>
   );
 }
