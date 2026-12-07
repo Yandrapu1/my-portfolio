@@ -59,7 +59,7 @@ export function Navbar({ activeSection, onNavigate }) {
         <div className="flex items-center gap-2.5">
           <Magnet strength={0.14}>
             <a
-              href="/pradeep_resumu.pdf"
+              href="/pradeep_resume.pdf"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3.5 py-2 text-xs font-semibold text-indigo-100 transition hover:border-indigo-400/60 hover:bg-indigo-500/25 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none"
