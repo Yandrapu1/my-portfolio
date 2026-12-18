@@ -154,7 +154,7 @@ export const portfolioData = {
       period: "2025 – Present",
       client: "Akhilagna IT Services Pvt Ltd",
       image: "/images/vasaviastrology_frontend.png",
-      adminImage: null,
+      adminImage: "/images/vasaviastrology_admin.png",
       liveUrl: "https://vasaviastrology.com",
       adminUrl: "https://vasaviastrology.com/admin/login",
       description:
