@@ -32,8 +32,13 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
   </head>
-  <body class="bg-[#F8F7F4] text-[#111318] antialiased selection:bg-[#0057FF] selection:text-white">
+  <body class="bg-[#E5EAF2] text-[#111318] antialiased transition-colors duration-200 selection:bg-[#0057FF] selection:text-white dark:bg-[#0B0D12] dark:text-[#F1F3F7]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

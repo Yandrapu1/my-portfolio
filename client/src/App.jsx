@@ -23,6 +23,21 @@ const DOCK_ITEMS = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("theme") === "dark";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDark]);
 
   useEffect(() => {
     const sections = DOCK_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
@@ -53,25 +68,29 @@ export default function App() {
 
   return (
     <SwarmCursor
-      lightMode
+      lightMode={!isDark}
       count={260}
       size={2.6}
       spread={85}
       swirl={0.6}
       clickEffect="burst"
       dpr={1.25}
-      color="#111318"
-      accentColor="#0057FF"
+      color={isDark ? "#CBD5E1" : "#111318"}
+      accentColor={isDark ? "#60A5FA" : "#0057FF"}
     >
       <AuroraBackground />
 
       <div className="relative min-h-screen">
-        <Navbar activeSection={activeSection} onNavigate={navigateTo} />
+        <Navbar
+          activeSection={activeSection}
+          onNavigate={navigateTo}
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+        />
 
         <main>
           <HeroSection
             profile={portfolioData.profile}
-            metrics={portfolioData.metrics}
             onNavigate={navigateTo}
           />
           <SystemPipelineSection stages={portfolioData.pipelineStages} />
@@ -84,7 +103,7 @@ export default function App() {
           <ContactSection profile={portfolioData.profile} />
         </main>
 
-        <footer className="border-t border-[#E6E4DD] bg-white/60 py-8 pb-28 text-center font-mono text-xs text-[#525866]">
+        <footer className="border-t border-[#CFD7E6] bg-[#F1F4F9]/60 py-8 pb-28 text-center font-mono text-xs text-[#525866] transition-colors duration-200 dark:border-[#242936] dark:bg-[#0B0D12]/80 dark:text-[#9CA3AF]">
           <div className="mx-auto max-w-6xl px-4">
             Built with React.js, Framer Motion &amp; Node.js Express ·{" "}
             {portfolioData.profile.name} ({new Date().getFullYear()})
